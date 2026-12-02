@@ -1,0 +1,12 @@
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+terraform/build/
+
+frontend/config.js
+
+# Python
+__pycache__/
+*.pyc
