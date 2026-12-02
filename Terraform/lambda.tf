@@ -3,13 +3,13 @@
 # ---------------------------------------------------------------------------
 data "archive_file" "create_url" {
   type        = "zip"
-  source_dir  = "${path.module}/../backend/create_url"
+  source_file  = "${path.module}/../Backend/CreateShortCodeLambda.py"
   output_path = "${path.module}/build/create_url.zip"
 }
 
 data "archive_file" "redirect" {
   type        = "zip"
-  source_dir  = "${path.module}/../backend/redirect"
+  source_file  = "${path.module}/../Backend/RedirectLambda.py"
   output_path = "${path.module}/build/redirect.zip"
 }
 
@@ -33,7 +33,7 @@ resource "aws_lambda_function" "create_url" {
   function_name = "${var.project_name}-create-url"
   role          = aws_iam_role.create_url.arn
   runtime       = "python3.12"
-  handler       = "app.handler" 
+  handler       = "CreateShortCodeLambda.handler" 
   timeout       = 5
   memory_size   = 128
 
@@ -56,7 +56,7 @@ resource "aws_lambda_function" "redirect" {
   function_name = "${var.project_name}-redirect"
   role          = aws_iam_role.redirect.arn
   runtime       = "python3.12"
-  handler       = "app.handler"
+  handler       = "RedirectLambda.handler"
   timeout       = 5
   memory_size   = 128
 
